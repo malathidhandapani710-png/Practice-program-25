@@ -1,0 +1,42 @@
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+
+top=None
+
+def push(page):
+    global top
+    n=Node(page)
+    n.next=top
+    top=n
+
+def pop():
+    global top
+    if top is None:
+        print("No previous page")
+    else:
+        top=top.next
+
+def display():
+    if top:
+        print("Current Page:",top.data)
+    else:
+        print("No page")
+
+while True:
+    print("\n1 Visit Page\n2 Back\n3 Current Page\n4 Exit")
+    ch=int(input("Choice: "))
+
+    if ch==1:
+        p=input("Enter page: ")
+        push(p)
+
+    elif ch==2:
+        pop()
+
+    elif ch==3:
+        display()
+
+    elif ch==4:
+        break
